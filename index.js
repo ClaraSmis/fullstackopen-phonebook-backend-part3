@@ -62,7 +62,6 @@ app.get('/api/persons/:id', (request, response) => {
 
 app.delete('/api/persons/:id', (request, response) => {
   const id = request.params.id
-  console.log("id: ", id)
   const person = persons.find(personcurr => personcurr.id === id)
   
   if (person)
@@ -97,7 +96,7 @@ app.post('/api/persons', (request, response) => {
   {
     const persontoAdd = {
     ...person,
-    id : newid
+    id : newid.toString()
     }
 
     persons = persons.concat(persontoAdd)
